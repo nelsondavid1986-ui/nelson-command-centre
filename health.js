@@ -19,21 +19,96 @@ const SEED_EXERCISES = [
   { id: "ex-bench", name: "Barbell / Smith bench", group: "Chest" },
   { id: "ex-incline", name: "Incline Smith press", group: "Chest" },
   { id: "ex-fly", name: "Pec fly", group: "Chest" },
+  { id: "ex-dbbench", name: "Dumbbell flat press", group: "Chest" },
   { id: "ex-ohp", name: "Dumbbell shoulder press", group: "Shoulders" },
   { id: "ex-latraise", name: "Cable lateral raise", group: "Shoulders" },
+  { id: "ex-reardelt", name: "Rear-delt cable fly", group: "Shoulders" },
   { id: "ex-pushdown", name: "Triceps pushdown", group: "Triceps" },
+  { id: "ex-ohtri", name: "Overhead triceps extension", group: "Triceps" },
   { id: "ex-pulldown", name: "Lat pulldown", group: "Back" },
+  { id: "ex-closepull", name: "Close-grip pulldown", group: "Back" },
   { id: "ex-bbrow", name: "Barbell row", group: "Back" },
   { id: "ex-cablerow", name: "Seated cable row", group: "Back" },
+  { id: "ex-dbrow", name: "Single-arm dumbbell row", group: "Back" },
+  { id: "ex-sapull", name: "Straight-arm cable pulldown", group: "Back" },
   { id: "ex-facepull", name: "Face pull", group: "Back" },
   { id: "ex-bbcurl", name: "Barbell curl", group: "Biceps" },
   { id: "ex-inclinecurl", name: "Incline curl", group: "Biceps" },
+  { id: "ex-cablecurl", name: "Cable curl", group: "Biceps" },
+  { id: "ex-hammer", name: "Hammer curl", group: "Biceps" },
   { id: "ex-squat", name: "Smith squat", group: "Quads" },
   { id: "ex-rdl", name: "Romanian deadlift", group: "Hamstrings" },
   { id: "ex-lunge", name: "Walking lunge", group: "Quads" },
   { id: "ex-legext", name: "Leg extension", group: "Quads" },
-  { id: "ex-calf", name: "Calf raise", group: "Calves" },
-  { id: "ex-hammer", name: "Hammer curl", group: "Biceps" }
+  { id: "ex-calf", name: "Calf raise", group: "Calves" }
+];
+
+const SEED_TEMPLATES = [
+  {
+    id: "tpl-push", name: "Day 1 Push",
+    exercises: [
+      { exerciseId: "ex-bench", sets: 4, repMin: 6, repMax: 8, suggestedWeightKg: 45, note: "start 45-50 kg total" },
+      { exerciseId: "ex-incline", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 0, note: "incline dumbbell or Smith" },
+      { exerciseId: "ex-fly", sets: 3, repMin: 12, repMax: 15, suggestedWeightKg: 0, note: "cable or machine" },
+      { exerciseId: "ex-ohp", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 10, note: "10-12.5 kg each" },
+      { exerciseId: "ex-latraise", sets: 4, repMin: 12, repMax: 15, suggestedWeightKg: 2.5, note: "2.5-5 kg" },
+      { exerciseId: "ex-pushdown", sets: 3, repMin: 10, repMax: 12, suggestedWeightKg: 20, note: "20-25 kg" },
+      { exerciseId: "ex-ohtri", sets: 3, repMin: 10, repMax: 12, suggestedWeightKg: 0, note: "" }
+    ]
+  },
+  {
+    id: "tpl-pull", name: "Day 2 Pull",
+    exercises: [
+      { exerciseId: "ex-pulldown", sets: 4, repMin: 8, repMax: 10, suggestedWeightKg: 40, note: "wide grip, 40-45 kg" },
+      { exerciseId: "ex-bbrow", sets: 4, repMin: 6, repMax: 8, suggestedWeightKg: 40, note: "barbell or Smith, 40 kg" },
+      { exerciseId: "ex-cablerow", sets: 3, repMin: 10, repMax: 12, suggestedWeightKg: 40, note: "40-45 kg" },
+      { exerciseId: "ex-facepull", sets: 3, repMin: 15, repMax: 15, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-bbcurl", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 20, note: "20-25 kg" },
+      { exerciseId: "ex-inclinecurl", sets: 3, repMin: 10, repMax: 12, suggestedWeightKg: 0, note: "dumbbell or cable" }
+    ]
+  },
+  {
+    id: "tpl-legs", name: "Day 3 Legs",
+    exercises: [
+      { exerciseId: "ex-squat", sets: 4, repMin: 6, repMax: 8, suggestedWeightKg: 20, note: "20-25 kg plates a side on Smith" },
+      { exerciseId: "ex-rdl", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 40, note: "40-50 kg" },
+      { exerciseId: "ex-lunge", sets: 3, repMin: 10, repMax: 10, suggestedWeightKg: 0, note: "10 per leg" },
+      { exerciseId: "ex-legext", sets: 3, repMin: 12, repMax: 15, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-calf", sets: 4, repMin: 12, repMax: 15, suggestedWeightKg: 0, note: "standing" }
+    ]
+  },
+  {
+    id: "tpl-upper", name: "Day 5 Upper",
+    exercises: [
+      { exerciseId: "ex-incline", sets: 4, repMin: 6, repMax: 8, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-dbbench", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 14, note: "14-16 kg each" },
+      { exerciseId: "ex-latraise", sets: 4, repMin: 12, repMax: 15, suggestedWeightKg: 2.5, note: "" },
+      { exerciseId: "ex-reardelt", sets: 3, repMin: 15, repMax: 15, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-pushdown", sets: 3, repMin: 10, repMax: 12, suggestedWeightKg: 20, note: "" }
+    ]
+  },
+  {
+    id: "tpl-backarms", name: "Day 6 Back and arms",
+    exercises: [
+      { exerciseId: "ex-closepull", sets: 3, repMin: 8, repMax: 10, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-dbrow", sets: 3, repMin: 10, repMax: 10, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-sapull", sets: 3, repMin: 12, repMax: 15, suggestedWeightKg: 0, note: "" },
+      { exerciseId: "ex-latraise", sets: 3, repMin: 12, repMax: 15, suggestedWeightKg: 2.5, note: "" },
+      { exerciseId: "ex-cablecurl", sets: 3, repMin: 12, repMax: 12, suggestedWeightKg: 0, note: "superset with overhead triceps extension" },
+      { exerciseId: "ex-ohtri", sets: 3, repMin: 12, repMax: 12, suggestedWeightKg: 0, note: "superset with cable curl" },
+      { exerciseId: "ex-hammer", sets: 3, repMin: 10, repMax: 10, suggestedWeightKg: 0, note: "" }
+    ]
+  }
+];
+
+const WEEKLY_SCHEDULE = [
+  { day: 1, label: "Day 1 Push", templateId: "tpl-push" },
+  { day: 2, label: "Day 2 Pull", templateId: "tpl-pull" },
+  { day: 3, label: "Day 3 Legs", templateId: "tpl-legs" },
+  { day: 4, label: "Day 4 Rest", templateId: "" },
+  { day: 5, label: "Day 5 Upper", templateId: "tpl-upper" },
+  { day: 6, label: "Day 6 Back and arms", templateId: "tpl-backarms" },
+  { day: 7, label: "Day 7 Rest / cardio", templateId: "" }
 ];
 
 const DEFAULT_RANGES = {
@@ -67,6 +142,9 @@ const defaultState = () => ({
   scans: [],
   exercises: structuredClone(SEED_EXERCISES),
   training: [],
+  templates: structuredClone(SEED_TEMPLATES),
+  weeklySchedule: structuredClone(WEEKLY_SCHEDULE),
+  activeSession: null,
   meds: [],
   bp: [],
   bloodwork: []
@@ -117,11 +195,17 @@ function mergeState(saved) {
   Object.keys(DEFAULT_RANGES).forEach((k) => {
     out.settings.ranges[k] = { ...DEFAULT_RANGES[k], ...(out.settings.ranges[k] || {}) };
   });
-  ["foods", "foodLog", "weights", "scans", "exercises", "training", "meds", "bp", "bloodwork"].forEach((k) => {
+  ["foods", "foodLog", "weights", "scans", "exercises", "training", "templates", "weeklySchedule", "meds", "bp", "bloodwork"].forEach((k) => {
     if (!Array.isArray(out[k])) out[k] = structuredClone(base[k]);
   });
   if (!out.foods.length) out.foods = structuredClone(SEED_FOODS);
   if (!out.exercises.length) out.exercises = structuredClone(SEED_EXERCISES);
+  SEED_EXERCISES.forEach((seed) => {
+    if (!out.exercises.some((e) => e.id === seed.id)) out.exercises.push(structuredClone(seed));
+  });
+  if (!out.templates.length) out.templates = structuredClone(SEED_TEMPLATES);
+  if (!out.weeklySchedule.length) out.weeklySchedule = structuredClone(WEEKLY_SCHEDULE);
+  if (out.activeSession && !Array.isArray(out.activeSession.exercises)) out.activeSession = null;
   return out;
 }
 
@@ -534,8 +618,194 @@ function fillExerciseSelects() {
   $("exGroup").innerHTML = MUSCLE_GROUPS.map((g) => `<option>${g}</option>`).join("");
 }
 
+function exerciseById(id) {
+  return state.exercises.find((e) => e.id === id) || { id, name: id, group: "Chest" };
+}
+
+function scheduleDayNumber(iso = localISODate()) {
+  return ((parseDate(iso).getDay() + 6) % 7) + 1;
+}
+
+function todaySchedule() {
+  const day = scheduleDayNumber();
+  return (state.weeklySchedule || WEEKLY_SCHEDULE).find((d) => n(d.day) === day) || WEEKLY_SCHEDULE[day - 1];
+}
+
+function expandLogSets(entry) {
+  const count = Math.max(1, n(entry.sets) || 1);
+  return Array.from({ length: count }, () => ({ reps: n(entry.reps), weightKg: n(entry.weightKg) }));
+}
+
+function lastSessionForExercise(exerciseId, beforeDate = "9999-12-31") {
+  const logs = state.training
+    .filter((t) => t.exerciseId === exerciseId && t.date < beforeDate)
+    .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
+  if (!logs.length) return null;
+  const date = logs[logs.length - 1].date;
+  const sets = logs.filter((t) => t.date === date).flatMap(expandLogSets);
+  return { date, sets, weightKg: sets[sets.length - 1]?.weightKg || 0 };
+}
+
+function lastUsedWeight(exerciseId, suggested) {
+  const last = lastSessionForExercise(exerciseId, "9999-12-31");
+  if (last && last.weightKg) return last.weightKg;
+  return n(suggested);
+}
+
+function progressionHint(exerciseId, repMax) {
+  const last = lastSessionForExercise(exerciseId);
+  if (!last || !last.sets.length) return "";
+  const hitTop = last.sets.every((s) => n(s.reps) >= n(repMax));
+  return hitTop ? "Add 2.5-5 kg" : "";
+}
+
+function lastSessionText(exerciseId) {
+  const last = lastSessionForExercise(exerciseId);
+  if (!last) return "No previous session";
+  return "Last " + last.date + ": " + last.sets.map((s) => s.weightKg + " kg × " + s.reps).join(", ");
+}
+
+function startTemplate(templateId) {
+  const tpl = state.templates.find((t) => t.id === templateId);
+  if (!tpl) return;
+  if (state.activeSession && !confirm("Replace the session in progress?")) return;
+  state.activeSession = {
+    id: uid(),
+    templateId: tpl.id,
+    name: tpl.name,
+    date: localISODate(),
+    exercises: tpl.exercises.map((row) => {
+      const ex = exerciseById(row.exerciseId);
+      const weight = lastUsedWeight(row.exerciseId, row.suggestedWeightKg);
+      const reps = n(row.repMax) || n(row.repMin) || 8;
+      return {
+        exerciseId: ex.id,
+        exerciseName: ex.name,
+        group: ex.group,
+        repMin: n(row.repMin),
+        repMax: n(row.repMax),
+        note: row.note || "",
+        sets: Array.from({ length: Math.max(1, n(row.sets)) }, () => ({ reps, weightKg: weight, done: false }))
+      };
+    })
+  };
+  persistAndRender("Started " + tpl.name);
+}
+
+function saveActiveSession() {
+  const session = state.activeSession;
+  if (!session) return;
+  const date = session.date || localISODate();
+  let written = 0;
+  session.exercises.forEach((ex) => {
+    ex.sets.forEach((set) => {
+      if (!n(set.reps)) return;
+      state.training.push({
+        id: uid(),
+        date,
+        exerciseId: ex.exerciseId,
+        exerciseName: ex.exerciseName,
+        group: ex.group,
+        sets: 1,
+        reps: n(set.reps),
+        weightKg: n(set.weightKg),
+        sessionId: session.id
+      });
+      written += 1;
+    });
+  });
+  if (!written) {
+    toast("Fill in at least one set before saving.");
+    return;
+  }
+  state.activeSession = null;
+  persistAndRender("Session saved to the training log");
+}
+
+function renderSchedule() {
+  const today = todaySchedule();
+  const dayNum = scheduleDayNumber();
+  $("todaySession").innerHTML = today.templateId
+    ? `<div class="item"><p class="item-title">Today: ${esc(today.label)}</p><p class="meta">Suggested session for this weekday. Monday is Day 1.</p><div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="startTemplate('${today.templateId}')">Start ${esc(today.label)}</button></div></div>`
+    : `<div class="item"><p class="item-title">Today: ${esc(today.label)}</p><p class="meta">Rest day. You can still start any template below.</p></div>`;
+  $("weekSchedule").innerHTML = (state.weeklySchedule || WEEKLY_SCHEDULE).map((d) => `
+    <div class="item ${n(d.day) === dayNum ? "today-day" : ""}">
+      <div class="item-head"><p class="item-title">${esc(d.label)}</p>${n(d.day) === dayNum ? '<span class="badge cyan">Today</span>' : ""}</div>
+      ${d.templateId ? `<button class="btn small" type="button" onclick="startTemplate('${d.templateId}')">Start</button>` : `<p class="meta">Recovery</p>`}
+    </div>
+  `).join("");
+  $("templateButtons").innerHTML = state.templates.map((t) => `
+    <button class="btn" type="button" onclick="startTemplate('${t.id}')">${esc(t.name)}</button>
+  `).join("");
+}
+
+function renderActiveSession() {
+  const box = $("activeSession");
+  const session = state.activeSession;
+  if (!session) {
+    box.innerHTML = `<div class="empty-box">No session in progress. Start a template to pre-fill sets with target reps and last-used weights.</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="section-title"><div><p class="eyebrow">Session in progress</p><h2>${esc(session.name)}</h2></div>
+    <label>Date<input id="sessionDate" type="date" value="${esc(session.date)}" /></label></div>
+    ${session.exercises.map((ex, exIdx) => {
+      const hint = progressionHint(ex.exerciseId, ex.repMax);
+      return `<article class="item session-ex">
+        <div class="item-head"><div><p class="item-title">${esc(ex.exerciseName)}</p>
+        <p class="meta">${esc(ex.group)} · target ${ex.sets.length} × ${ex.repMin}${ex.repMax !== ex.repMin ? "-" + ex.repMax : ""}${ex.note ? " · " + esc(ex.note) : ""}</p>
+        <p class="meta">${esc(lastSessionText(ex.exerciseId))}</p></div>
+        ${hint ? `<span class="badge warn">${esc(hint)}</span>` : ""}</div>
+        ${ex.sets.map((set, setIdx) => `
+          <div class="set-edit">
+            <span>Set ${setIdx + 1}</span>
+            <label>Reps<input type="number" min="0" value="${set.reps}" onchange="updateSessionSet(${exIdx},${setIdx},'reps',this.value)" /></label>
+            <label>kg<input type="number" min="0" step="0.5" value="${set.weightKg}" onchange="updateSessionSet(${exIdx},${setIdx},'weightKg',this.value)" /></label>
+          </div>`).join("")}
+      </article>`;
+    }).join("")}
+    <div class="actions" style="margin-top:12px">
+      <button class="btn primary" type="button" onclick="saveActiveSession()">Save session</button>
+      <button class="btn danger" type="button" onclick="discardSession()">Discard</button>
+    </div>
+  `;
+  $("sessionDate").onchange = () => {
+    state.activeSession.date = $("sessionDate").value || localISODate();
+    saveState();
+  };
+}
+
+function renderTemplateEditor() {
+  const sel = $("editTemplate");
+  const cur = sel.value || state.templates[0]?.id;
+  sel.innerHTML = state.templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+  if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+  const tpl = state.templates.find((t) => t.id === sel.value);
+  if (!tpl) {
+    $("templateEditor").innerHTML = `<div class="empty-box">No templates yet.</div>`;
+    return;
+  }
+  $("templateName").value = tpl.name;
+  $("templateEditor").innerHTML = tpl.exercises.map((row, idx) => {
+    const ex = exerciseById(row.exerciseId);
+    return `<div class="item">
+      <p class="item-title">${esc(ex.name)}</p>
+      <div class="form-grid">
+        <label>Sets<input type="number" min="1" value="${row.sets}" onchange="updateTemplateRow(${idx},'sets',this.value)" /></label>
+        <label>Rep min<input type="number" min="1" value="${row.repMin}" onchange="updateTemplateRow(${idx},'repMin',this.value)" /></label>
+        <label>Rep max<input type="number" min="1" value="${row.repMax}" onchange="updateTemplateRow(${idx},'repMax',this.value)" /></label>
+        <label>Start kg<input type="number" min="0" step="0.5" value="${row.suggestedWeightKg || 0}" onchange="updateTemplateRow(${idx},'suggestedWeightKg',this.value)" /></label>
+        <label class="wide">Note<input value="${esc(row.note || "")}" onchange="updateTemplateRow(${idx},'note',this.value)" /></label>
+      </div>
+    </div>`;
+  }).join("");
+}
+
 function renderTraining() {
   fillExerciseSelects();
+  renderSchedule();
+  renderActiveSession();
+  renderTemplateEditor();
   const weekStart = startOfWeek();
   const weekEnd = addDays(weekStart, 6);
   const weekLogs = state.training.filter((t) => t.date >= weekStart && t.date <= weekEnd);
@@ -686,6 +956,24 @@ window.deleteFood = function (id) { state.foodLog = state.foodLog.filter((f) => 
 window.deleteWeight = function (id) { state.weights = state.weights.filter((w) => w.id !== id); persistAndRender("Weigh-in deleted"); };
 window.deleteScan = function (id) { state.scans = state.scans.filter((s) => s.id !== id); persistAndRender("Scan deleted"); };
 window.deleteTrain = function (id) { state.training = state.training.filter((t) => t.id !== id); persistAndRender("Training entry deleted"); };
+window.startTemplate = startTemplate;
+window.saveActiveSession = saveActiveSession;
+window.updateSessionSet = function (exIdx, setIdx, key, value) {
+  if (!state.activeSession?.exercises?.[exIdx]?.sets?.[setIdx]) return;
+  state.activeSession.exercises[exIdx].sets[setIdx][key] = n(value);
+  saveState();
+};
+window.discardSession = function () {
+  if (!state.activeSession || !confirm("Discard this session without saving?")) return;
+  state.activeSession = null;
+  persistAndRender("Session discarded");
+};
+window.updateTemplateRow = function (idx, key, value) {
+  const tpl = state.templates.find((t) => t.id === $("editTemplate").value);
+  if (!tpl || !tpl.exercises[idx]) return;
+  tpl.exercises[idx][key] = key === "note" ? value : n(value);
+  saveState();
+};
 window.deleteMed = function (id) { state.meds = state.meds.filter((m) => m.id !== id); persistAndRender("Dose deleted"); };
 window.deleteBp = function (id) { state.bp = state.bp.filter((r) => r.id !== id); persistAndRender("Reading deleted"); };
 window.deleteBlood = function (id) { state.bloodwork = state.bloodwork.filter((r) => r.id !== id); persistAndRender("Bloodwork deleted"); };
@@ -746,6 +1034,10 @@ function loadSampleData() {
       sets: row[1], reps: row[2], weightKg: row[3]
     });
   });
+  sample.training.push({ id: uid(), date: addDays(today, -7), exerciseId: "ex-bench", exerciseName: "Barbell / Smith bench", group: "Chest", sets: 1, reps: 8, weightKg: 47.5 });
+  sample.training.push({ id: uid(), date: addDays(today, -7), exerciseId: "ex-bench", exerciseName: "Barbell / Smith bench", group: "Chest", sets: 1, reps: 8, weightKg: 47.5 });
+  sample.training.push({ id: uid(), date: addDays(today, -7), exerciseId: "ex-bench", exerciseName: "Barbell / Smith bench", group: "Chest", sets: 1, reps: 8, weightKg: 47.5 });
+  sample.training.push({ id: uid(), date: addDays(today, -7), exerciseId: "ex-bench", exerciseName: "Barbell / Smith bench", group: "Chest", sets: 1, reps: 8, weightKg: 47.5 });
   sample.training.push({ id: uid(), date: today, exerciseId: "ex-fly", exerciseName: "Pec fly", group: "Chest", sets: 3, reps: 12, weightKg: 12 });
   sample.training.push({ id: uid(), date: today, exerciseId: "ex-latraise", exerciseName: "Cable lateral raise", group: "Shoulders", sets: 4, reps: 15, weightKg: 8 });
   sample.meds = [
@@ -853,6 +1145,18 @@ function bind() {
     persistAndRender("Exercise list updated");
   };
   $("progressExercise").onchange = renderTraining;
+  $("editTemplate").onchange = renderTemplateEditor;
+  $("saveTemplateName").onclick = () => {
+    const tpl = state.templates.find((t) => t.id === $("editTemplate").value);
+    if (!tpl) return;
+    tpl.name = $("templateName").value.trim() || tpl.name;
+    persistAndRender("Template updated");
+  };
+  $("resetTemplates").onclick = () => {
+    if (!confirm("Restore the built-in templates? Your template edits will be replaced.")) return;
+    state.templates = structuredClone(SEED_TEMPLATES);
+    persistAndRender("Built-in templates restored");
+  };
 
   $("medDate").value = localISODate();
   $("medForm").onsubmit = (e) => {

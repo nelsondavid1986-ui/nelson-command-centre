@@ -167,7 +167,31 @@
     </section>
 
     <section id="training" class="view">
-      <div class="grid two">
+      <article class="card">
+        <p class="eyebrow">Weekly schedule</p>
+        <h2>Today’s suggested session</h2>
+        <div id="todaySession" class="stack"></div>
+        <div id="weekSchedule" class="week-grid" style="margin-top:12px"></div>
+        <div id="templateButtons" class="actions" style="margin-top:12px"></div>
+      </article>
+      <article class="card" style="margin-top:14px">
+        <div id="activeSession" class="stack"></div>
+      </article>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Templates</p>
+        <h2>Edit built-in sessions</h2>
+        <p class="meta">Templates stay on this device. Suggested starting weights are programme defaults, not a personal log.</p>
+        <div class="form-grid" style="margin-top:10px">
+          <label>Template<select id="editTemplate"></select></label>
+          <label>Name<input id="templateName" /></label>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn primary" id="saveTemplateName" type="button">Save name</button>
+          <button class="btn" id="resetTemplates" type="button">Restore built-in templates</button>
+        </div>
+        <div id="templateEditor" class="stack" style="margin-top:12px"></div>
+      </article>
+      <div class="grid two" style="margin-top:14px">
         <article class="card">
           <p class="eyebrow">Training log</p>
           <h2>Log a set group</h2>
