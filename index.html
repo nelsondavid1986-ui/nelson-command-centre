@@ -149,12 +149,13 @@ input:focus,select:focus,textarea:focus{border-color:rgba(34,211,238,.55);box-sh
 </header>
 
 <nav class="nav">
-  <button data-view="home" class="active">Home</button><button data-view="tasks">Tasks</button><button data-view="appointment">Appointments</button><button data-view="workout">Workout</button><button data-view="nutrition">Nutrition</button><button data-view="body">Body</button><button data-view="simulator">Simulator</button><button data-view="settings">Settings</button><button data-view="help">Help</button>
+  <button data-view="home" class="active">Home</button><button data-view="tasks">Tasks</button><button data-view="appointment">Appointments</button><button data-view="workout">Workout</button><button data-view="nutrition">Nutrition</button><button data-view="body">Body</button><button data-view="simulator">Simulator</button><a class="btn" href="health.html">Health</a><button data-view="settings">Settings</button><button data-view="help">Help</button>
 </nav>
 
 <main>
 <section id="home" class="view active">
   <div class="tab-save"><button class="btn primary" onclick="saveManual('Home')">Save Locally</button><button class="btn green" onclick="saveAndSync('home_save_sync')">Save + Sync</button></div>
+  <article class="card" style="margin-bottom:14px"><div class="section-title"><div><p class="eyebrow">Health &amp; Fitness</p><h2>Personal bulk dashboard</h2></div><a class="btn primary" href="health.html">Open Health</a></div><p class="meta">Food log, morning weight, body scans, training, and a private meds/bloodwork log. Data stays in this browser with JSON export/import. Open the Health page to add your first entry.</p></article>
   <article class="card sim-panel"><div class="section-title"><div><p class="eyebrow">Today Command Panel</p><h2 id="verdictTitle">System pending</h2></div><span id="scoreBadge" class="badge cyan">0/100</span></div><div id="verdictText" class="stack"></div><div id="nextActionButtons" class="next-action-grid"></div><div id="nextBestActions" class="badges"></div></article>
   <div class="grid two" style="margin-top:14px">
     <article class="card"><p class="eyebrow">Task Timeline — Top Priority</p><h2>Delivery / Completion Position</h2><canvas id="taskDeadlineChart" class="deadline-canvas" width="760" height="260"></canvas><div id="taskTimeline" class="timeline-blocks"></div></article>
@@ -304,11 +305,12 @@ input:focus,select:focus,textarea:focus{border-color:rgba(34,211,238,.55);box-sh
     <div class="item"><p class="item-title">Buttons not working</p><p class="meta">Buttons have explicit event bindings with safety checks. Broken missing-ID crashes are avoided.</p></div>
     <div class="item"><p class="item-title">Body target clarity</p><p class="meta">Recommended baseline is built around your 172cm profile, 68kg default, and ~20% body fat starting estimate. You can edit all values.</p></div>
     <div class="item"><p class="item-title">Security warning</p><p class="meta">Do not paste OpenAI API keys into public GitHub Pages code. This app uses safe copy/paste coach prompt workflow.</p></div>
+    <div class="item"><p class="item-title">Health dashboard</p><p class="meta">Open Health from the top navigation or the Home card. Food, weight, scans, training, and meds stay in this browser. Use Export JSON / Import JSON to move a backup between phone and desktop. This is a personal log, not medical advice.</p></div>
   </div></article>
 </section>
 </main>
 
-<div class="bottom"><button data-view="home" class="active">Home</button><button data-view="tasks">Tasks</button><button data-view="appointment">Appt</button><button data-view="workout">Workout</button><button data-view="nutrition">Food</button></div>
+<div class="bottom"><button data-view="home" class="active">Home</button><button data-view="tasks">Tasks</button><button data-view="workout">Workout</button><button data-view="nutrition">Food</button><a class="btn" href="health.html" style="flex:1;border:0;background:transparent;color:#cbd5e1;padding:10px 7px;border-radius:16px;font-size:.78rem">Health</a></div>
 <div id="toast" class="toast"></div>
 </div>
 
