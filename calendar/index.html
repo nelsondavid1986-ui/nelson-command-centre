@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nelson · Calendar</title>
+  <meta name="description" content="Personal calendar dashboard for Dr. Leng Pau Chung, UTM Johor Bahru. Times shown in Malaysia Time (MYT)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232b2924'/><rect x='6' y='8' width='20' height='16' fill='%23fbf8f2'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="identity">
+        <p class="eyebrow">Universiti Teknologi Malaysia · Johor Bahru</p>
+        <h1>Dr. Leng Pau Chung</h1>
+        <p class="role">Senior Lecturer · Calendar in Malaysia Time (MYT, UTC+8)</p>
+      </div>
+      <div class="mast-meta">
+        <p class="clock" id="clock" aria-live="polite"></p>
+        <p class="data-status" id="dataStatus"></p>
+      </div>
+    </header>
+
+    <div class="banner" id="sampleBanner" hidden>
+      Showing clearly labelled <strong>sample</strong> events. Place the real Google Calendar export at <code>data/events.json</code> to load live appointments. This public copy of the dashboard never stores personal events.
+    </div>
+
+    <div class="toolbar">
+      <div class="view-switch" role="tablist" aria-label="Calendar view">
+        <button type="button" class="view-btn is-active" data-view="month" role="tab" aria-selected="true">Month</button>
+        <button type="button" class="view-btn" data-view="week" role="tab" aria-selected="false">Week</button>
+        <button type="button" class="view-btn" data-view="agenda" role="tab" aria-selected="false">Agenda</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous">‹</button>
+        <button type="button" class="nav-btn today-btn" id="todayBtn">Today</button>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="Next">›</button>
+      </div>
+      <h2 class="period" id="periodLabel"></h2>
+    </div>
+
+    <div class="legend" aria-label="Category colours">
+      <span class="swatch health">Health</span>
+      <span class="swatch training">Training and work</span>
+      <span class="swatch academic">UTM / academic</span>
+      <span class="swatch personal">Personal</span>
+    </div>
+
+    <div class="layout">
+      <main class="stage" id="stage" tabindex="-1"></main>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <header class="panel-head">
+            <h2>Next 7 days</h2>
+            <p>Day-before reminders are marked.</p>
+          </header>
+          <div id="upcoming"></div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2>Deadlines</h2>
+            <p>Days remaining in MYT.</p>
+          </header>
+          <ol class="deadlines" id="deadlines"></ol>
+        </section>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2>Flags</h2>
+            <p>Clashes and unconfirmed items.</p>
+          </header>
+          <div id="flags"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="detail" id="detail">
+    <form method="dialog">
+      <button class="detail-close" value="close" aria-label="Close">×</button>
+    </form>
+    <p class="detail-kicker" id="detailKicker"></p>
+    <h2 id="detailTitle"></h2>
+    <dl class="detail-meta" id="detailMeta"></dl>
+    <p class="detail-body" id="detailBody"></p>
+  </dialog>
+
+  <script src="data/deadlines.js"></script>
+  <script src="data/events.sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
