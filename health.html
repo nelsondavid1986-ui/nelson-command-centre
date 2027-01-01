@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Health Dashboard — Nelson Command Centre</title>
+<meta name="theme-color" content="#070611" />
+<link rel="stylesheet" href="health.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Nelson Command Centre</p>
+      <h1>Health &amp; Fitness</h1>
+      <p class="muted">Personal log stored only in this browser. Export JSON to back up or move between phone and desktop.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="index.html">Command Centre</a>
+      <button class="btn" id="themeBtn" type="button">Light mode</button>
+      <button class="btn primary" id="exportBtn" type="button">Export JSON</button>
+      <button class="btn" id="importBtn" type="button">Import JSON</button>
+      <input id="importFile" class="hide" type="file" accept="application/json" />
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Main">
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn active" href="health.html">Health</a>
+    <a class="btn" href="index.html">Tasks</a>
+    <a class="btn" href="index.html">Workout</a>
+    <a class="btn" href="index.html">Body</a>
+  </nav>
+
+  <nav class="subnav" aria-label="Health sections">
+    <button type="button" data-section="overview" class="active">Overview</button>
+    <button type="button" data-section="food">Food</button>
+    <button type="button" data-section="weight">Weight</button>
+    <button type="button" data-section="body">Body</button>
+    <button type="button" data-section="training">Training</button>
+    <button type="button" data-section="healthlog">Meds</button>
+    <button type="button" data-section="settings">Settings</button>
+  </nav>
+
+  <div id="sampleBanner" class="sample-banner hide">
+    Sample data is loaded. These values are fictional demo numbers, not a personal record. Clear them before entering your own log.
+  </div>
+
+  <main>
+    <section id="overview" class="view active">
+      <div class="grid five" id="overviewCards"></div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Auto analysis</p>
+        <h2>This week in plain English</h2>
+        <div id="analysisBox" class="stack"></div>
+      </article>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Privacy</p>
+        <p class="meta">This dashboard is a personal log, not medical advice. Entries stay in localStorage on this device until you export them. Nothing is uploaded by this page.</p>
+      </article>
+    </section>
+
+    <section id="food" class="view">
+      <div class="grid two">
+        <article class="card">
+          <div class="section-title">
+            <div><p class="eyebrow">Daily food log</p><h2>Today vs target</h2></div>
+            <label>Date<input id="foodDate" type="date" /></label>
+          </div>
+          <div class="rings">
+            <div class="ring-card"><div id="kcalRing" class="ring"><strong id="kcalRingText">0</strong></div><p class="meta" id="kcalRingNote">kcal</p></div>
+            <div class="ring-card"><div id="proteinRing" class="ring green"><strong id="proteinRingText">0g</strong></div><p class="meta" id="proteinRingNote">protein</p></div>
+          </div>
+          <div class="grid three" style="margin-top:12px" id="foodTotals"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Add entry</p>
+          <h2>Log food</h2>
+          <form id="foodForm" class="form-grid">
+            <label>Time<input id="foodTime" type="time" required /></label>
+            <label class="wide">Food name<input id="foodName" required placeholder="e.g. chicken rice bowl" /></label>
+            <label>kcal<input id="foodKcal" type="number" step="0.1" min="0" required /></label>
+            <label>Protein g<input id="foodProtein" type="number" step="0.1" min="0" required /></label>
+            <label>Carbs g<input id="foodCarbs" type="number" step="0.1" min="0" /></label>
+            <label>Fat g<input id="foodFat" type="number" step="0.1" min="0" /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Add food</button></div>
+          </form>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <div class="section-title"><div><p class="eyebrow">Quick-add library</p><h2>Saved foods</h2></div></div>
+        <div id="quickFoods" class="quick-grid"></div>
+        <form id="libraryForm" class="form-grid" style="margin-top:14px">
+          <input type="hidden" id="libraryId" />
+          <label class="wide">Name<input id="libName" required /></label>
+          <label>Serving<input id="libServing" placeholder="1 egg / 100 g" /></label>
+          <label>kcal<input id="libKcal" type="number" step="0.1" required /></label>
+          <label>Protein g<input id="libProtein" type="number" step="0.1" required /></label>
+          <label>Carbs g<input id="libCarbs" type="number" step="0.1" /></label>
+          <label>Fat g<input id="libFat" type="number" step="0.1" /></label>
+          <div class="full actions"><button class="btn primary" type="submit">Save food</button><button class="btn" type="button" id="resetLibrary">Clear form</button></div>
+        </form>
+        <div id="libraryList" class="stack" style="margin-top:12px"></div>
+      </article>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Meal timing</p>
+        <h2>Today’s timeline</h2>
+        <div id="foodTimeline" class="timeline"></div>
+      </article>
+    </section>
+
+    <section id="weight" class="view">
+      <div class="grid two">
+        <article class="card">
+          <p class="eyebrow">Morning weigh-in</p>
+          <h2>Log weight</h2>
+          <form id="weightForm" class="form-grid">
+            <label>Date<input id="weightDate" type="date" required /></label>
+            <label>Weight kg<input id="weightKg" type="number" step="0.1" min="20" required /></label>
+            <label>Note<input id="weightNote" placeholder="optional" /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save weigh-in</button></div>
+          </form>
+          <div id="weightStats" class="stack" style="margin-top:12px"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Trend</p>
+          <h2>Weight + 7-day average</h2>
+          <div class="chart-wrap"><canvas id="weightChart"></canvas></div>
+          <p class="meta" id="weightChartNote"></p>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">History</p>
+        <h2>Weigh-in log</h2>
+        <div id="weightList" class="stack"></div>
+      </article>
+    </section>
+
+    <section id="body" class="view">
+      <div class="grid two">
+        <article class="card">
+          <p class="eyebrow">Smart scale / Evolt</p>
+          <h2>Log a scan</h2>
+          <form id="scanForm" class="form-grid">
+            <label>Date<input id="scanDate" type="date" required /></label>
+            <label>Weight kg<input id="scanWeight" type="number" step="0.1" /></label>
+            <label>Body fat %<input id="scanBf" type="number" step="0.1" required /></label>
+            <label>Skeletal muscle kg<input id="scanSmm" type="number" step="0.1" /></label>
+            <label>Lean mass kg<input id="scanLean" type="number" step="0.1" /></label>
+            <label>Total body water L<input id="scanTbw" type="number" step="0.1" /></label>
+            <label>BMI<input id="scanBmi" type="number" step="0.1" placeholder="auto if height set" /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save scan</button></div>
+          </form>
+          <div id="scanDerived" class="stack" style="margin-top:12px"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Composition trend</p>
+          <h2>Body fat, muscle, lean mass</h2>
+          <div class="chart-wrap"><canvas id="scanChart"></canvas></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Scan history</p>
+        <div id="scanList" class="stack"></div>
+      </article>
+    </section>
+
+    <section id="training" class="view">
+      <div class="grid two">
+        <article class="card">
+          <p class="eyebrow">Training log</p>
+          <h2>Log a set group</h2>
+          <form id="trainForm" class="form-grid">
+            <label>Date<input id="trainDate" type="date" required /></label>
+            <label class="wide">Exercise<select id="trainExercise"></select></label>
+            <label>Sets<input id="trainSets" type="number" min="1" value="3" required /></label>
+            <label>Reps<input id="trainReps" type="number" min="1" value="8" required /></label>
+            <label>Weight kg<input id="trainWeight" type="number" step="0.5" min="0" required /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save training</button></div>
+          </form>
+          <form id="exerciseForm" class="form-grid" style="margin-top:14px">
+            <label class="wide">Add / edit exercise<input id="exName" placeholder="Exercise name" required /></label>
+            <label>Muscle group<select id="exGroup"></select></label>
+            <div class="full actions"><button class="btn" type="submit">Save exercise</button></div>
+          </form>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Progression</p>
+          <h2>Estimated 1RM</h2>
+          <label>Exercise<select id="progressExercise"></select></label>
+          <div class="chart-wrap" style="margin-top:10px"><canvas id="trainChart"></canvas></div>
+          <p class="meta" id="trainChartNote">Epley 1RM = weight × (1 + reps/30).</p>
+        </article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <p class="eyebrow">This week</p>
+          <h2>Sets per muscle group</h2>
+          <p class="meta">Target band: 12–18 working sets per muscle group.</p>
+          <div id="volumeList" class="stack" style="margin-top:10px"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Records</p>
+          <h2>Simple PR list</h2>
+          <div id="prList" class="stack"></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">History</p>
+        <div id="trainList" class="stack"></div>
+      </article>
+    </section>
+
+    <section id="healthlog" class="view">
+      <article class="card note">
+        <p class="meta">This is a personal log for your own records. It is not medical advice, diagnosis, or a substitute for a clinician. Reference ranges are editable starting points only.</p>
+      </article>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <p class="eyebrow">Medication / injection</p>
+          <h2>Log a dose</h2>
+          <form id="medForm" class="form-grid">
+            <label>Date<input id="medDate" type="date" required /></label>
+            <label>Name<input id="medName" required placeholder="as prescribed" /></label>
+            <label>Dose<input id="medDose" required placeholder="e.g. 1 tablet" /></label>
+            <label>Site<input id="medSite" placeholder="optional, e.g. left delt" /></label>
+            <label>Type<select id="medType"><option>Injection</option><option>Medication</option></select></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save dose</button></div>
+          </form>
+          <div id="medList" class="stack" style="margin-top:12px"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Blood pressure</p>
+          <h2>Log a reading</h2>
+          <form id="bpForm" class="form-grid">
+            <label>Date<input id="bpDate" type="date" required /></label>
+            <label>Time<input id="bpTime" type="time" /></label>
+            <label>Systolic<input id="bpSys" type="number" min="50" required /></label>
+            <label>Diastolic<input id="bpDia" type="number" min="30" required /></label>
+            <label>Pulse<input id="bpPulse" type="number" min="20" /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save reading</button></div>
+          </form>
+          <div id="bpList" class="stack" style="margin-top:12px"></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Bloodwork</p>
+        <h2>Log results</h2>
+        <form id="bloodForm" class="form-grid">
+          <label>Date<input id="bloodDate" type="date" required /></label>
+          <label>Haematocrit %<input id="bwHct" type="number" step="0.1" /></label>
+          <label>Haemoglobin g/dL<input id="bwHb" type="number" step="0.1" /></label>
+          <label>HDL<input id="bwHdl" type="number" step="0.1" /></label>
+          <label>LDL<input id="bwLdl" type="number" step="0.1" /></label>
+          <label>ALT U/L<input id="bwAlt" type="number" step="0.1" /></label>
+          <label>AST U/L<input id="bwAst" type="number" step="0.1" /></label>
+          <label>Total testosterone<input id="bwTt" type="number" step="0.1" /></label>
+          <label>Estradiol<input id="bwE2" type="number" step="0.1" /></label>
+          <label>PSA<input id="bwPsa" type="number" step="0.01" /></label>
+          <div class="full actions"><button class="btn primary" type="submit">Save bloodwork</button></div>
+        </form>
+        <div id="bloodList" class="stack" style="margin-top:12px"></div>
+      </article>
+    </section>
+
+    <section id="settings" class="view">
+      <div class="grid two">
+        <article class="card">
+          <p class="eyebrow">Targets</p>
+          <h2>Bulk settings</h2>
+          <form id="settingsForm" class="form-grid">
+            <label>kcal / day<input id="setKcal" type="number" min="1000" /></label>
+            <label>Protein g / day<input id="setProtein" type="number" min="50" /></label>
+            <label>Gain min kg/week<input id="setGainMin" type="number" step="0.05" /></label>
+            <label>Gain max kg/week<input id="setGainMax" type="number" step="0.05" /></label>
+            <label>Height cm<input id="setHeight" type="number" step="0.1" placeholder="needed for FFMI / BMI" /></label>
+            <label>Next bloodwork date<input id="setBloodwork" type="date" /></label>
+            <label>Bloodwork interval days<input id="setBloodInterval" type="number" min="14" /></label>
+            <div class="full actions"><button class="btn primary" type="submit">Save settings</button></div>
+          </form>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Backup</p>
+          <h2>Move data between devices</h2>
+          <p class="meta">Export a JSON file on your phone, then import it on desktop, or the reverse. Sample data uses obviously fictional values and is never stored in the repository.</p>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn primary" id="exportBtn2" type="button">Export JSON</button>
+            <button class="btn" id="importBtn2" type="button">Import JSON</button>
+            <button class="btn warn" id="sampleBtn" type="button">Load sample data</button>
+            <button class="btn danger" id="clearBtn" type="button">Clear health data</button>
+          </div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <p class="eyebrow">Reference ranges</p>
+        <h2>Editable bloodwork flags</h2>
+        <p class="meta">Out-of-range flags use these min/max values. Adjust them to the ranges printed on your own lab report.</p>
+        <div id="rangeEditor" class="stack" style="margin-top:12px"></div>
+        <div class="actions" style="margin-top:12px"><button class="btn primary" id="saveRanges" type="button">Save ranges</button></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="bottom">
+  <button type="button" data-section="overview" class="active">Overview</button>
+  <button type="button" data-section="food">Food</button>
+  <button type="button" data-section="weight">Weight</button>
+  <button type="button" data-section="training">Train</button>
+  <button type="button" data-section="healthlog">Meds</button>
+</div>
+<div id="toast" class="toast"></div>
+<script src="health.js"></script>
+</body>
+</html>

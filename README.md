@@ -22,6 +22,17 @@ A mobile-first personal task, countdown, Google Calendar and daily review web ap
 - Google Calendar event link
 - LocalStorage saving
 - Export / import backup JSON
+- Health & Fitness dashboard (`health.html`) for food, weight, body scans, training, and a private meds/bloodwork log
+
+## Health dashboard
+
+Open **Health** from the Command Centre navigation, or open `health.html` directly.
+
+- All health entries are typed in the app and stored in `localStorage` on the device.
+- Use **Export JSON** and **Import JSON** to back up or move data between phone and desktop.
+- **Load sample data** fills the dashboard with clearly fictional demo values. Clear it before entering a real log.
+- Defaults (editable in Settings): 3,400 kcal/day, 200 g protein/day, target gain 0.5–0.75 kg/week.
+- This is a personal log, not medical advice.
 
 ## Limitation
 
