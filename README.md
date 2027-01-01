@@ -26,3 +26,7 @@ A mobile-first personal task, countdown, Google Calendar and daily review web ap
 ## Limitation
 
 This first version does not directly control the Android Clock alarm. It uses Google Calendar reminders instead.
+
+## Calendar dashboard
+
+A separate static calendar lives in [`calendar/`](calendar/). Open `calendar/index.html`. This public repository contains sample events only; see `calendar/README.md` before adding a live Google Calendar export.
